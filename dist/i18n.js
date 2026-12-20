@@ -83,6 +83,7 @@
             }
         }
     }
+    const defaultTitle = document.title;
     function applyStatic() {
         document.documentElement.lang = language;
         document.documentElement.dir = ['ar','he'].includes(language) ? 'rtl' : 'ltr';
@@ -99,7 +100,7 @@
             if (entry.attr) entry.node.setAttribute(entry.attr,t(entry.text));
             else entry.node.textContent = entry.raw.replace(entry.text,t(entry.text));
         }
-        document.title = t('Home') + ' | FrameUI Studio';
+        document.title = language === 'en' ? defaultTitle : t('Home') + ' | FrameUI Studio';
         const select = document.getElementById('language-select');
         if (select) {
             for (const option of select.options) {
